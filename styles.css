@@ -36,20 +36,37 @@ body {
     box-shadow 0.45s cubic-bezier(0.23, 1, 0.32, 1);
   opacity: 0;
   transform: translateY(20px);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .member-card.is-visible {
   animation: revealCard 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
 
-.member-card:hover,
-.member-card:focus-visible {
+.member-card:focus-visible,
+.member-card:active {
   border-color: var(--primary);
-  background: rgba(255, 255, 255, 0.025);
-  transform: translateY(-6px) scale(1.012);
-  box-shadow: 0 12px 32px -12px rgba(64, 221, 164, 0.14);
+  background: rgba(255, 255, 255, 0.03);
   outline: none;
   z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .member-card:hover {
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.025);
+    transform: translateY(-6px) scale(1.012);
+    box-shadow: 0 12px 32px -12px rgba(64, 221, 164, 0.14);
+    z-index: 2;
+  }
+}
+
+button,
+select,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .search-input:focus {

@@ -24,87 +24,88 @@
     <div class="min-h-screen relative flex flex-col bg-[#0a0a0a]">
       <div class="fixed inset-0 dot-pattern opacity-10 z-0 pointer-events-none"></div>
 
-      <!-- Sticky Header -->
-      <header
-        class="w-full py-5 px-6 md:px-8 flex justify-between items-center z-40 sticky top-0 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-[#1f1f1f]"
-      >
-        <nav
-          aria-label="Primary"
-          class="hidden md:flex gap-10 text-[11px] font-bold text-zinc-500 uppercase tracking-widest"
+      <!-- Sticky Header & Mobile Navigation Drawer -->
+      <div class="sticky top-0 z-40">
+        <header
+          class="w-full py-4 sm:py-5 px-4 sm:px-6 md:px-8 flex justify-between items-center bg-[#0a0a0a]/85 backdrop-blur-xl border-b border-[#1f1f1f]"
         >
-          <a href="#overview" data-nav="overview" class="nav-link text-white border-b border-[#40dda4] pb-1 transition-colors">Overview</a>
-          <a href="#technical" data-nav="technical" class="nav-link hover:text-white transition-colors">Technical</a>
-          <a href="#non-technical" data-nav="non-technical" class="nav-link hover:text-white transition-colors">Non-Technical</a>
-          <a href="#coordinator" data-nav="coordinator" class="nav-link hover:text-white transition-colors">Coordinator</a>
-        </nav>
+          <nav
+            aria-label="Primary"
+            class="hidden md:flex gap-10 text-[11px] font-bold text-zinc-500 uppercase tracking-widest"
+          >
+            <a href="#overview" data-nav="overview" class="nav-link text-white border-b border-[#40dda4] pb-1 transition-colors">Overview</a>
+            <a href="#technical" data-nav="technical" class="nav-link hover:text-white transition-colors">Technical</a>
+            <a href="#non-technical" data-nav="non-technical" class="nav-link hover:text-white transition-colors">Non-Technical</a>
+            <a href="#coordinator" data-nav="coordinator" class="nav-link hover:text-white transition-colors">Coordinator</a>
+          </nav>
 
-        <div class="flex items-center justify-between md:justify-end gap-4 w-full md:w-auto">
-          <span
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#1f1f1f] text-[10px] font-bold uppercase tracking-widest text-zinc-400"
-          >
-            <span class="w-1.5 h-1.5 rounded-full bg-[#40dda4] animate-pulse"></span>
-            Cohort 2026–27
-          </span>
-          <button
-            type="button"
-            id="mobile-menu-trigger"
-            aria-label="Toggle navigation menu"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-            class="md:hidden text-white p-1.5 rounded-lg border border-[#1f1f1f] hover:border-[#40dda4] hover:text-[#40dda4] transition-colors flex items-center justify-center"
-          >
-            <iconify-icon icon="lucide:menu" class="text-xl"></iconify-icon>
-          </button>
+          <div class="flex items-center justify-between md:justify-end gap-3 w-full md:w-auto">
+            <span
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#1f1f1f] text-[10px] font-bold uppercase tracking-widest text-zinc-400"
+            >
+              <span class="w-1.5 h-1.5 rounded-full bg-[#40dda4] animate-pulse"></span>
+              Cohort 2026–27
+            </span>
+            <button
+              type="button"
+              id="mobile-menu-trigger"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+              class="md:hidden text-white min-w-[44px] min-h-[44px] rounded-lg border border-[#1f1f1f] hover:border-[#40dda4] hover:text-[#40dda4] transition-colors flex items-center justify-center"
+            >
+              <iconify-icon id="mobile-menu-icon" icon="lucide:menu" class="text-xl"></iconify-icon>
+            </button>
+          </div>
+        </header>
+
+        <div
+          id="mobile-menu"
+          class="hidden md:hidden bg-[#0a0a0a]/95 backdrop-blur-xl border-b border-[#1f1f1f] px-4 sm:px-6 py-3"
+        >
+          <nav class="flex flex-col gap-1 text-[11px] font-bold uppercase tracking-widest text-zinc-400">
+            <a href="#overview" class="py-3 px-2 rounded-lg hover:bg-white/[0.03] hover:text-[#40dda4] transition-colors mobile-nav-link">Overview</a>
+            <a href="#technical" class="py-3 px-2 rounded-lg hover:bg-white/[0.03] hover:text-[#40dda4] transition-colors mobile-nav-link">Technical Team</a>
+            <a href="#non-technical" class="py-3 px-2 rounded-lg hover:bg-white/[0.03] hover:text-[#40dda4] transition-colors mobile-nav-link">
+              Non-Technical Team
+            </a>
+            <a href="#coordinator" class="py-3 px-2 rounded-lg hover:bg-white/[0.03] hover:text-[#40dda4] transition-colors mobile-nav-link">
+              Faculty Coordinator
+            </a>
+          </nav>
         </div>
-      </header>
-
-      <!-- Mobile Navigation Drawer -->
-      <div
-        id="mobile-menu"
-        class="hidden md:hidden sticky top-[73px] z-30 bg-[#0a0a0a]/95 backdrop-blur-xl border-b border-[#1f1f1f] px-6 py-4"
-      >
-        <nav class="flex flex-col gap-3 text-[11px] font-bold uppercase tracking-widest text-zinc-400">
-          <a href="#overview" class="py-2 hover:text-[#40dda4] transition-colors mobile-nav-link">Overview</a>
-          <a href="#technical" class="py-2 hover:text-[#40dda4] transition-colors mobile-nav-link">Technical Team</a>
-          <a href="#non-technical" class="py-2 hover:text-[#40dda4] transition-colors mobile-nav-link">
-            Non-Technical Team
-          </a>
-          <a href="#coordinator" class="py-2 hover:text-[#40dda4] transition-colors mobile-nav-link">
-            Faculty Coordinator
-          </a>
-        </nav>
       </div>
 
       <!-- Main Content -->
-      <main id="overview" class="flex-grow pt-20 md:pt-24 pb-28 px-6 max-w-5xl mx-auto w-full relative z-10">
+      <main id="overview" class="flex-grow pt-12 sm:pt-16 md:pt-24 pb-20 md:pb-28 px-4 sm:px-6 max-w-5xl mx-auto w-full relative z-10">
         <!-- Hero & Search Section -->
-        <section class="text-center mb-20 md:mb-24">
-          <div class="hero-reveal mb-5 flex justify-center">
-            <div class="h-14 overflow-hidden flex items-center justify-center">
+        <section class="text-center mb-14 sm:mb-20 md:mb-24">
+          <div class="hero-reveal mb-4 sm:mb-5 flex justify-center">
+            <div class="h-12 sm:h-14 overflow-hidden flex items-center justify-center">
               <img
                 src="Atraic_logo.png"
                 alt="ATRAIC AI Club Logo"
-                class="w-72 sm:w-80 h-72 sm:h-80 max-w-none object-contain mix-blend-lighten select-none pointer-events-none"
+                class="w-60 sm:w-80 h-60 sm:h-80 max-w-none object-contain mix-blend-lighten select-none pointer-events-none"
               />
             </div>
           </div>
 
-          <div class="hero-reveal mb-4 inline-flex items-center gap-2.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#40dda4]"></span>
-            <span class="text-[#40dda4] text-[11px] md:text-[12px] font-bold uppercase tracking-[0.35em]">
+          <div class="hero-reveal mb-3 sm:mb-4 inline-flex items-center justify-center gap-2 px-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#40dda4] shrink-0"></span>
+            <span class="text-[#40dda4] text-[10px] sm:text-[11px] md:text-[12px] font-bold uppercase tracking-[0.18em] sm:tracking-[0.3em] md:tracking-[0.35em] leading-relaxed">
               Congratulations &amp; Welcome · ATRAIC AI Club
             </span>
           </div>
 
           <h1
-            class="hero-reveal delay-1 text-5xl sm:text-6xl md:text-7xl font-bold leading-tight mb-7 tracking-tighter text-white"
+            class="hero-reveal delay-1 text-4xl sm:text-6xl md:text-7xl font-bold leading-tight mb-5 sm:mb-7 tracking-tighter text-white"
           >
             New Cohort <br />
             <span class="text-zinc-600">Class of 2026–27.</span>
           </h1>
 
           <p
-            class="hero-reveal delay-2 text-zinc-400 text-base md:text-lg max-w-xl mx-auto mb-10 font-normal leading-relaxed"
+            class="hero-reveal delay-2 text-zinc-400 text-sm sm:text-base md:text-lg max-w-xl mx-auto mb-8 sm:mb-10 font-normal leading-relaxed px-1"
           >
             Warmest congratulations to the newly selected builders, researchers, and storytellers joining
             our collective. Welcome to ATRAIC — innovation starts here.
@@ -113,25 +114,25 @@
           <!-- Cohort Summary Stats -->
           <div
             id="cohort-stats"
-            class="hero-reveal delay-2 flex flex-wrap justify-center gap-2.5 mb-12 text-[11px] font-semibold text-zinc-400"
+            class="hero-reveal delay-2 flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-9 sm:mb-12 text-[11px] font-semibold text-zinc-400"
           >
-            <div class="px-3.5 py-1.5 rounded-full border border-[#1f1f1f] bg-white/[0.015]">
+            <div class="px-3 sm:px-3.5 py-1.5 rounded-full border border-[#1f1f1f] bg-white/[0.015]">
               <span id="stat-total" class="text-white font-bold">51</span> Selected Members
             </div>
-            <div class="px-3.5 py-1.5 rounded-full border border-[#1f1f1f] bg-white/[0.015]">
+            <div class="px-3 sm:px-3.5 py-1.5 rounded-full border border-[#1f1f1f] bg-white/[0.015]">
               <span id="stat-technical" class="text-[#40dda4] font-bold">39</span> Technical
             </div>
-            <div class="px-3.5 py-1.5 rounded-full border border-[#1f1f1f] bg-white/[0.015]">
+            <div class="px-3 sm:px-3.5 py-1.5 rounded-full border border-[#1f1f1f] bg-white/[0.015]">
               <span id="stat-nontechnical" class="text-[#40dda4] font-bold">12</span> Non-Technical
             </div>
           </div>
 
           <!-- Shimmer Search Input -->
-          <div class="hero-reveal delay-3 max-w-lg mx-auto relative group mb-6">
+          <div class="hero-reveal delay-3 max-w-lg mx-auto relative group mb-5 sm:mb-6">
             <div class="absolute inset-0 shimmer-search rounded-xl pointer-events-none"></div>
             <iconify-icon
               icon="lucide:search"
-              class="absolute left-5 top-1/2 -translate-y-1/2 text-zinc-600 text-lg group-focus-within:text-[#40dda4] transition-colors z-20 pointer-events-none"
+              class="absolute left-4 sm:left-5 top-1/2 -translate-y-1/2 text-zinc-600 text-lg group-focus-within:text-[#40dda4] transition-colors z-20 pointer-events-none"
             ></iconify-icon>
             <input
               id="member-search"
@@ -139,14 +140,14 @@
               autocomplete="off"
               placeholder="Filter by name, branch, year, or team"
               aria-label="Filter selected members by name, branch, year, or team"
-              class="w-full pl-14 pr-24 py-4 bg-transparent border border-[#1f1f1f] rounded-xl outline-none search-input transition-all text-white text-sm placeholder:text-zinc-600 relative z-10"
+              class="w-full pl-11 sm:pl-14 pr-11 sm:pr-24 py-3.5 sm:py-4 bg-transparent border border-[#1f1f1f] rounded-xl outline-none search-input transition-all text-white text-base sm:text-sm placeholder:text-zinc-600 relative z-10"
             />
-            <div class="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-2 z-20">
+            <div class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 flex items-center gap-2 z-20">
               <button
                 type="button"
                 id="clear-search-btn"
                 aria-label="Clear search"
-                class="hidden text-zinc-500 hover:text-white transition-colors p-1"
+                class="hidden text-zinc-500 hover:text-white transition-colors p-2 sm:p-1"
               >
                 <iconify-icon icon="lucide:x" class="text-sm"></iconify-icon>
               </button>
@@ -161,12 +162,12 @@
 
           <!-- Minimal Filter Controls -->
           <div class="hero-reveal delay-4 flex flex-wrap items-center justify-center gap-2 max-w-2xl mx-auto">
-            <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Team filter">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="group" aria-label="Team filter">
               <button
                 type="button"
                 data-team="All"
                 aria-pressed="true"
-                class="filter-pill team-filter-btn px-3.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
+                class="filter-pill team-filter-btn min-h-[38px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
               >
                 All
               </button>
@@ -174,7 +175,7 @@
                 type="button"
                 data-team="Technical"
                 aria-pressed="false"
-                class="filter-pill team-filter-btn px-3.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
+                class="filter-pill team-filter-btn min-h-[38px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
               >
                 Technical
               </button>
@@ -182,7 +183,7 @@
                 type="button"
                 data-team="Non-Technical"
                 aria-pressed="false"
-                class="filter-pill team-filter-btn px-3.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
+                class="filter-pill team-filter-btn min-h-[38px] sm:min-h-0 px-3.5 py-2 sm:py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
               >
                 Non-Technical
               </button>
@@ -190,12 +191,12 @@
 
             <span class="hidden sm:inline-block h-4 w-px bg-[#1f1f1f] mx-1"></span>
 
-            <div class="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Year filter">
+            <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" role="group" aria-label="Year filter">
               <button
                 type="button"
                 data-year="All"
                 aria-pressed="true"
-                class="filter-pill year-filter-btn px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
+                class="filter-pill year-filter-btn min-h-[38px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
               >
                 All Years
               </button>
@@ -203,7 +204,7 @@
                 type="button"
                 data-year="1st Year"
                 aria-pressed="false"
-                class="filter-pill year-filter-btn px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
+                class="filter-pill year-filter-btn min-h-[38px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
               >
                 1st Year
               </button>
@@ -211,7 +212,7 @@
                 type="button"
                 data-year="2nd Year"
                 aria-pressed="false"
-                class="filter-pill year-filter-btn px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
+                class="filter-pill year-filter-btn min-h-[38px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest"
               >
                 2nd Year
               </button>
@@ -220,7 +221,7 @@
             <select
               id="branch-filter"
               aria-label="Filter by branch"
-              class="branch-select px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest cursor-pointer"
+              class="branch-select w-full sm:w-auto max-w-[220px] min-h-[38px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-widest cursor-pointer"
             >
               <option value="All">All Branches</option>
             </select>
@@ -251,9 +252,9 @@
         </section>
 
         <!-- Technical Section -->
-        <section id="technical" class="mb-24 scroll-mt-24">
-          <div class="flex items-center gap-6 mb-10">
-            <h2 class="text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-500 whitespace-nowrap">
+        <section id="technical" class="mb-16 sm:mb-24 scroll-mt-24">
+          <div class="flex items-center gap-4 sm:gap-6 mb-7 sm:mb-10">
+            <h2 class="text-[10px] font-bold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-zinc-500 whitespace-nowrap">
               Technical Team <span id="technical-count" class="text-[#40dda4] ml-2">39</span>
             </h2>
             <div class="h-[1px] flex-grow bg-gradient-to-r from-[#1f1f1f] via-zinc-800 to-transparent animate-draw-line"></div>
@@ -265,9 +266,9 @@
         </section>
 
         <!-- Non-Technical Section -->
-        <section id="non-technical" class="mb-20 scroll-mt-24">
-          <div class="flex items-center gap-6 mb-10">
-            <h2 class="text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-500 whitespace-nowrap">
+        <section id="non-technical" class="mb-16 sm:mb-20 scroll-mt-24">
+          <div class="flex items-center gap-4 sm:gap-6 mb-7 sm:mb-10">
+            <h2 class="text-[10px] font-bold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-zinc-500 whitespace-nowrap">
               Non-Technical Team <span id="nontechnical-count" class="text-[#40dda4] ml-2">12</span>
             </h2>
             <div class="h-[1px] flex-grow bg-gradient-to-r from-[#1f1f1f] via-zinc-800 to-transparent animate-draw-line"></div>
@@ -279,11 +280,11 @@
         </section>
 
         <!-- Faculty Coordinator Section -->
-        <section id="coordinator" aria-labelledby="faculty-coordinator-heading" class="mt-24 scroll-mt-24">
-          <div class="flex items-center gap-6 mb-8">
+        <section id="coordinator" aria-labelledby="faculty-coordinator-heading" class="mt-16 sm:mt-24 scroll-mt-24">
+          <div class="flex items-center gap-4 sm:gap-6 mb-7 sm:mb-8">
             <h2
               id="faculty-coordinator-heading"
-              class="text-[10px] font-bold uppercase tracking-[0.3em] text-zinc-500 whitespace-nowrap"
+              class="text-[10px] font-bold uppercase tracking-[0.25em] sm:tracking-[0.3em] text-zinc-500 whitespace-nowrap"
             >
               Faculty Coordinator
             </h2>
@@ -291,7 +292,7 @@
           </div>
 
           <div
-            class="border border-[#1f1f1f] rounded-xl p-8 md:p-10 bg-[#0a0a0a] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 hover:border-[#40dda4]/50 transition-colors"
+            class="border border-[#1f1f1f] rounded-xl p-6 sm:p-8 md:p-10 bg-[#0a0a0a] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 sm:gap-6 hover:border-[#40dda4]/50 transition-colors"
           >
             <div class="flex items-start sm:items-center gap-4">
               <div
@@ -318,13 +319,13 @@
       </main>
 
       <!-- Footer -->
-      <footer class="border-t border-[#1f1f1f] py-8 px-6 md:px-8 relative z-10 bg-[#0a0a0a]">
-        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <footer class="border-t border-[#1f1f1f] py-8 px-4 sm:px-6 md:px-8 relative z-10 bg-[#0a0a0a]">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-xs text-zinc-500 text-center sm:text-left">
           <p>
             <span class="text-white font-semibold">ATRAIC AI Club</span> · Welcome, Selected Cohort 2026–27
           </p>
           <p class="text-[11px] text-zinc-600">
-            Click any member card for a welcome spotlight · Press <span class="text-zinc-400">Ctrl K</span> to search
+            Tap any member card for a welcome spotlight<span class="hidden sm:inline"> · Press <span class="text-zinc-400">Ctrl K</span> to search</span>
           </p>
         </div>
       </footer>
@@ -339,13 +340,13 @@
       class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm modal-backdrop"
     >
       <div
-        class="modal-panel relative w-full max-w-md bg-[#0a0a0a] border border-[#1f1f1f] rounded-2xl p-8 shadow-2xl"
+        class="modal-panel relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-[#0a0a0a] border border-[#1f1f1f] rounded-2xl p-6 sm:p-8 shadow-2xl"
       >
         <button
           type="button"
           id="modal-close-btn"
           aria-label="Close member spotlight"
-          class="absolute top-5 right-5 text-zinc-500 hover:text-white transition-colors p-1.5 rounded-lg border border-transparent hover:border-[#1f1f1f]"
+          class="absolute top-4 right-4 text-zinc-500 hover:text-white transition-colors min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border border-transparent hover:border-[#1f1f1f]"
         >
           <iconify-icon icon="lucide:x" class="text-lg"></iconify-icon>
         </button>

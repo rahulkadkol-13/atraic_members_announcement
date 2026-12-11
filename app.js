@@ -28,6 +28,7 @@
     statTechnical: document.getElementById('stat-technical'),
     statNonTechnical: document.getElementById('stat-nontechnical'),
     mobileMenuBtn: document.getElementById('mobile-menu-trigger'),
+    mobileMenuIcon: document.getElementById('mobile-menu-icon'),
     mobileMenu: document.getElementById('mobile-menu'),
     modal: document.getElementById('member-modal'),
     modalCloseBtn: document.getElementById('modal-close-btn'),
@@ -87,14 +88,14 @@
     const iconName = getMemberIcon(member);
     const card = document.createElement('button');
     card.type = 'button';
-    card.className = 'member-card p-8 md:p-10 text-left w-full flex flex-col justify-between group cursor-pointer';
+    card.className = 'member-card p-6 sm:p-8 md:p-10 text-left w-full flex flex-col justify-between group cursor-pointer';
     card.style.animationDelay = `${(index % 6) * 55}ms`;
     card.setAttribute('aria-label', `${member.name}, ${member.branch}, ${member.year}, ${member.team} Team`);
 
     const topBlock = document.createElement('div');
 
     const iconWrap = document.createElement('div');
-    iconWrap.className = 'mb-6 flex items-center justify-between';
+    iconWrap.className = 'mb-5 sm:mb-6 flex items-center justify-between gap-2';
 
     const iconEl = document.createElement('iconify-icon');
     iconEl.setAttribute('icon', iconName);
@@ -108,7 +109,7 @@
     iconWrap.append(iconEl, yearTag);
 
     const nameEl = document.createElement('h3');
-    nameEl.className = 'text-xl font-bold mb-1.5 text-white tracking-tight';
+    nameEl.className = 'text-lg sm:text-xl font-bold mb-1.5 text-white tracking-tight break-words';
     nameEl.textContent = member.name;
 
     const badgeEl = document.createElement('span');
@@ -319,16 +320,31 @@
 
     els.resetFiltersBtn.addEventListener('click', resetFilters);
 
+    function setMobileMenuOpen(isOpen) {
+      els.mobileMenu.classList.toggle('hidden', !isOpen);
+      els.mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      if (els.mobileMenuIcon) {
+        els.mobileMenuIcon.setAttribute('icon', isOpen ? 'lucide:x' : 'lucide:menu');
+      }
+    }
+
     els.mobileMenuBtn.addEventListener('click', () => {
-      const isHidden = els.mobileMenu.classList.toggle('hidden');
-      els.mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      const isOpen = els.mobileMenu.classList.contains('hidden');
+      setMobileMenuOpen(isOpen);
     });
 
     document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        els.mobileMenu.classList.add('hidden');
-        els.mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', () => setMobileMenuOpen(false));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (
+        !els.mobileMenu.classList.contains('hidden') &&
+        !els.mobileMenu.contains(event.target) &&
+        !els.mobileMenuBtn.contains(event.target)
+      ) {
+        setMobileMenuOpen(false);
+      }
     });
 
     const sectionIds = ['overview', 'technical', 'non-technical', 'coordinator'];
@@ -386,6 +402,8 @@
       if (event.key === 'Escape') {
         if (!els.modal.classList.contains('hidden')) {
           closeModal();
+        } else if (!els.mobileMenu.classList.contains('hidden')) {
+          setMobileMenuOpen(false);
         } else if (document.activeElement === els.searchInput && state.query) {
           state.query = '';
           els.searchInput.value = '';
