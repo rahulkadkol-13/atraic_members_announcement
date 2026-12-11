@@ -1,0 +1,210 @@
+@import url('https://rsms.me/inter/inter.css');
+
+:root {
+  --primary: #40dda4;
+  --bg: #0a0a0a;
+  --foreground: #ffffff;
+  --neutral: #a1a1aa;
+  --border: #1f1f1f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.dot-pattern {
+  background-image: radial-gradient(var(--border) 1px, transparent 0);
+  background-size: 32px 32px;
+}
+
+.member-card {
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: transform 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+    border-color 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 0.45s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.member-card.is-visible {
+  animation: revealCard 0.7s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.member-card:hover,
+.member-card:focus-visible {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.025);
+  transform: translateY(-6px) scale(1.012);
+  box-shadow: 0 12px 32px -12px rgba(64, 221, 164, 0.14);
+  outline: none;
+  z-index: 2;
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 0 0 4px rgba(64, 221, 164, 0.05);
+}
+
+.shimmer-search {
+  background: linear-gradient(90deg, transparent, rgba(64, 221, 164, 0.045), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+}
+
+.animate-draw-line {
+  transform-origin: left;
+  animation: drawLine 1.4s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.hero-reveal {
+  opacity: 0;
+  animation: fadeInScale 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.delay-1 {
+  animation-delay: 0.1s;
+}
+
+.delay-2 {
+  animation-delay: 0.2s;
+}
+
+.delay-3 {
+  animation-delay: 0.3s;
+}
+
+.delay-4 {
+  animation-delay: 0.4s;
+}
+
+.role-badge {
+  transition: all 0.3s ease;
+  animation: pulseBadge 4s infinite ease-in-out;
+}
+
+.filter-pill {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: #71717a;
+  transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.filter-pill:hover {
+  border-color: #3f3f46;
+  color: #ffffff;
+}
+
+.filter-pill[aria-pressed='true'] {
+  border-color: rgba(64, 221, 164, 0.45);
+  background: rgba(64, 221, 164, 0.08);
+  color: var(--primary);
+}
+
+.branch-select {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: #a1a1aa;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.branch-select:hover,
+.branch-select:focus {
+  border-color: var(--primary);
+  color: #ffffff;
+  outline: none;
+}
+
+.modal-backdrop {
+  animation: fadeBackdrop 0.25s ease forwards;
+}
+
+.modal-panel {
+  animation: fadeInScale 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes revealCard {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes drawLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pulseBadge {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-reveal,
+  .member-card,
+  .animate-draw-line,
+  .shimmer-search,
+  .role-badge,
+  .modal-backdrop,
+  .modal-panel {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
